@@ -24,9 +24,30 @@
     <div class="product-grid">
         {% for product in results %}
         <article class="product-card">
-            <div class="product-image">
-                <span>PRODUCT</span>
-            </div>
+
+            {% if product.name == "Laptop" %}
+            <img class="product-image"
+                 src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=700&q=80"
+                 alt="Laptop">
+
+            {% elif product.name == "Keyboard" %}
+            <img class="product-image"
+                 src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=700&q=80"
+                 alt="Computer keyboard">
+
+            {% elif product.name == "Mouse" %}
+            <img class="product-image"
+                 src="https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=700&q=80"
+                 alt="Computer mouse">
+
+            {% elif product.name == "Monitor" %}
+            <img class="product-image"
+                 src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=700&q=80"
+                 alt="Computer monitor">
+
+            {% else %}
+            <div class="product-image">PRODUCT</div>
+            {% endif %}
 
             <div class="product-info">
                 <h3>{{ product.name }}</h3>
