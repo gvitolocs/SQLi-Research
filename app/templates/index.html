@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | SQLi Research Lab{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="eyebrow">Software Security Research</div>
+    <h2>Understand. Detect. Prevent.</h2>
+    <p>
+        A controlled research environment for studying SQL injection
+        vulnerabilities and evaluating the effectiveness of
+        Large Language Models in application security.
+    </p>
+</section>
+
+<div class="section-heading">
+    <h2>Research Modules</h2>
+    <span>3 available modules</span>
+</div>
+
+<div class="cards">
+
+    <a class="card" href="{{ url_for('main.login') }}">
+        <div class="card-icon">↪</div>
+        <h3>Authentication Testing</h3>
+        <p>
+            Examine how user authentication queries interact
+            with database inputs.
+        </p>
+    </a>
+
+    <a class="card" href="{{ url_for('main.users') }}">
+        <div class="card-icon">⌕</div>
+        <h3>User Database Search</h3>
+        <p>
+            Explore database search functionality and
+            input-handling behaviour.
+        </p>
+    </a>
+
+    <a class="card" href="{{ url_for('main.products') }}">
+        <div class="card-icon">▦</div>
+        <h3>Product Search</h3>
+        <p>
+            Test search queries and investigate
+            SQL injection vulnerabilities.
+        </p>
+    </a>
+
+</div>
+
+<section class="info">
+    <h3>Research environment</h3>
+    <p>
+        This application provides a shared vulnerable baseline
+        for controlled SQL injection experiments. Use dummy data
+        and keep the application restricted to your local environment.
+    </p>
+</section>
+
+{% endblock %}

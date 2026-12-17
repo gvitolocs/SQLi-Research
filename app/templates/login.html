@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Authentication Testing | SQLi Research Lab{% endblock %}
+
+{% block content %}
+
+<div class="eyebrow">Research Module 01 / Authentication</div>
+
+<section class="panel">
+    <h2>Authentication Testing</h2>
+    <p class="panel-description">
+        Test the application's login functionality using the
+        sample database credentials.
+    </p>
+
+    <form method="POST">
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text"
+                   id="username"
+                   name="username"
+                   placeholder="Enter username"
+                   autocomplete="off"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password"
+                   id="password"
+                   name="password"
+                   placeholder="Enter password"
+                   required>
+        </div>
+
+        <button type="submit">Test Authentication →</button>
+    </form>
+
+    {% if result %}
+    <div class="result success">
+        <strong>Authentication successful</strong>
+        <p>Welcome, {{ result.username }}.</p>
+        <p>Role: {{ result.role }}</p>
+    </div>
+    {% elif request.method == 'POST' %}
+    <div class="result error">
+        <strong>Authentication failed</strong>
+        <p>No matching user was found.</p>
+    </div>
+    {% endif %}
+
+</section>
+
+{% endblock %}

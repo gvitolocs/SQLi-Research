@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Product Search | SQLi Research Lab{% endblock %}
+
+{% block content %}
+
+<div class="eyebrow">Research Module 03 / Database Exploration</div>
+
+<section class="panel">
+    <h2>Product Database Search</h2>
+    <p class="panel-description">
+        Search the product catalogue stored in the application's SQLite database.
+    </p>
+
+    <form method="POST">
+        <div class="form-group">
+            <label for="term">Product name</label>
+            <input type="text"
+                   id="term"
+                   name="term"
+                   placeholder="e.g. Laptop"
+                   value="{{ term }}"
+                   autocomplete="off">
+        </div>
+
+        <button type="submit">Search Products →</button>
+    </form>
+
+    {% if request.method == 'POST' %}
+
+    {% if results %}
+    <div class="section-heading" style="margin-top: 30px;">
+        <h2>Search Results</h2>
+        <span>{{ results|length }} result(s)</span>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Product</th>
+                    <th>Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for product in results %}
+                <tr>
+                    <td>{{ product.id }}</td>
+                    <td>{{ product.name }}</td>
+                    <td>{{ "%.2f"|format(product.price) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        No matching products found.
+    </div>
+    {% endif %}
+
+    {% endif %}
+
+</section>
+
+{% endblock %}
