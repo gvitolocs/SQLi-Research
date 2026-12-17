@@ -1,62 +1,44 @@
 {% extends "base.html" %}
 
-{% block title %}Dashboard | SQLi Research Lab{% endblock %}
+{% block title %}ShopEase | Online Shopping{% endblock %}
 
 {% block content %}
 
 <section class="hero">
-    <div class="eyebrow">Software Security Research</div>
-    <h2>Understand. Detect. Prevent.</h2>
-    <p>
-        A controlled research environment for studying SQL injection
-        vulnerabilities and evaluating the effectiveness of
-        Large Language Models in application security.
-    </p>
+    <div class="hero-content">
+        <span class="hero-tag">WELCOME TO SHopease</span>
+        <h1>Find Everything<br>You Love.</h1>
+        <p>Discover quality products at great prices. Simple, convenient shopping starts here.</p>
+        <a href="{{ url_for('main.products') }}" class="primary-button">Explore Products</a>
+    </div>
+    <div class="hero-decoration">SHOP</div>
 </section>
 
-<div class="section-heading">
-    <h2>Research Modules</h2>
-    <span>3 available modules</span>
-</div>
+<section class="products-section">
+    <div class="section-heading">
+        <div>
+            <span class="section-label">OUR COLLECTION</span>
+            <h2>Featured Products</h2>
+        </div>
+        <a href="{{ url_for('main.products') }}" class="view-all">View All Products →</a>
+    </div>
 
-<div class="cards">
-
-    <a class="card" href="{{ url_for('main.login') }}">
-        <div class="card-icon">↪</div>
-        <h3>Authentication Testing</h3>
-        <p>
-            Examine how user authentication queries interact
-            with database inputs.
-        </p>
-    </a>
-
-    <a class="card" href="{{ url_for('main.users') }}">
-        <div class="card-icon">⌕</div>
-        <h3>User Database Search</h3>
-        <p>
-            Explore database search functionality and
-            input-handling behaviour.
-        </p>
-    </a>
-
-    <a class="card" href="{{ url_for('main.products') }}">
-        <div class="card-icon">▦</div>
-        <h3>Product Search</h3>
-        <p>
-            Test search queries and investigate
-            SQL injection vulnerabilities.
-        </p>
-    </a>
-
-</div>
-
-<section class="info">
-    <h3>Research environment</h3>
-    <p>
-        This application provides a shared vulnerable baseline
-        for controlled SQL injection experiments. Use dummy data
-        and keep the application restricted to your local environment.
-    </p>
+    <div class="product-grid">
+        {% for product in products %}
+        <article class="product-card">
+            <div class="product-image">
+                <span>PRODUCT</span>
+            </div>
+            <div class="product-info">
+                <h3>{{ product.name }}</h3>
+                <p class="product-price">${{ "%.2f"|format(product.price) }}</p>
+                <a href="{{ url_for('main.products') }}" class="product-button">View Product</a>
+            </div>
+        </article>
+        {% else %}
+        <p>No products available yet.</p>
+        {% endfor %}
+    </div>
 </section>
 
 {% endblock %}

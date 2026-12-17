@@ -1,67 +1,50 @@
 {% extends "base.html" %}
 
-{% block title %}Product Search | SQLi Research Lab{% endblock %}
+{% block title %}Products | ShopEase{% endblock %}
 
 {% block content %}
 
-<div class="eyebrow">Research Module 03 / Database Exploration</div>
+<section class="catalogue-header">
+    <span class="section-label">SHOP OUR COLLECTION</span>
+    <h1>All Products</h1>
+    <p>Explore our collection and find something you'll love.</p>
+</section>
 
-<section class="panel">
-    <h2>Product Database Search</h2>
-    <p class="panel-description">
-        Search the product catalogue stored in the application's SQLite database.
-    </p>
-
-    <form method="POST">
-        <div class="form-group">
-            <label for="term">Product name</label>
-            <input type="text"
-                   id="term"
-                   name="term"
-                   placeholder="e.g. Laptop"
-                   value="{{ term }}"
-                   autocomplete="off">
-        </div>
-
-        <button type="submit">Search Products →</button>
+<section class="search-section">
+    <form method="POST" action="{{ url_for('main.products') }}" class="search-form">
+        <input type="text"
+               name="term"
+               placeholder="Search products..."
+               value="{{ term }}">
+        <button type="submit">Search</button>
     </form>
+</section>
 
-    {% if request.method == 'POST' %}
+<section class="products-section">
+    <div class="product-grid">
+        {% for product in results %}
+        <article class="product-card">
+            <div class="product-image">
+                <span>PRODUCT</span>
+            </div>
 
-    {% if results %}
-    <div class="section-heading" style="margin-top: 30px;">
-        <h2>Search Results</h2>
-        <span>{{ results|length }} result(s)</span>
+            <div class="product-info">
+                <h3>{{ product.name }}</h3>
+                <p class="product-price">
+                    ${{ "%.2f"|format(product.price) }}
+                </p>
+                <button class="product-button" type="button" disabled>
+                    Coming Soon
+                </button>
+            </div>
+        </article>
+        {% else %}
+        <div class="empty-state">
+            <h3>No products found</h3>
+            <p>Try searching with a different product name.</p>
+        </div>
+        {% endfor %}
     </div>
-
-    <div class="table-wrapper">
-        <table>
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Product</th>
-                    <th>Price</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for product in results %}
-                <tr>
-                    <td>{{ product.id }}</td>
-                    <td>{{ product.name }}</td>
-                    <td>{{ "%.2f"|format(product.price) }}</td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    </div>
-    {% else %}
-    <div class="empty-state">
-        No matching products found.
-    </div>
-    {% endif %}
-
-    {% endif %}
-
 </section>
 
 {% endblock %}
